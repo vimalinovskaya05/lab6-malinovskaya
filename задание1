@@ -1,0 +1,21 @@
+#include <iostream>
+using namespace std;
+
+int parkingFee(int minutes, int rate, int freeMinutes) {
+    if (minutes < 0 || rate < 0 || freeMinutes < 0) {
+        return -1;
+    }
+    int paidMinutes = minutes - freeMinutes;
+    if (paidMinutes < 0) {
+        paidMinutes = 0;
+    }
+    return ((paidMinutes + 59) / 60) * rate;
+}
+
+int main() {
+    int minutes, rate, freeMinutes;
+    cout << "Введите минуты, тариф и льготные минуты: ";
+    cin >> minutes >> rate >> freeMinutes;
+    cout << "Стоимость: " << parkingFee(minutes, rate, freeMinutes) << endl;
+    return 0;
+}
