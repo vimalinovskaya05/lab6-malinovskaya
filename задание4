@@ -1,0 +1,23 @@
+#include <iostream>
+using namespace std;
+
+int dayPass(int hours, int hourlyRate = 4, int dailyCap = 25) {
+    if (hours < 0 || hourlyRate < 0 || dailyCap < 0) {
+        return -1;
+    }
+    int cost = hours * hourlyRate;
+    if (cost > dailyCap) {
+        return dailyCap;
+    }
+    return cost;
+}
+
+int main() {
+    int hours;
+    cout << "Введите часы: ";
+    cin >> hours;
+
+    cout << "По умолчанию: " << dayPass(hours) << endl;
+    cout << "Свой тариф: " << dayPass(hours, 5, 30) << endl;
+    return 0;
+}
