@@ -1,0 +1,23 @@
+#include <iostream>
+using namespace std;
+
+bool enterCar(int& emptySpaces, int cars) {
+    if (cars <= 0 || cars > emptySpaces) {
+        return false;
+    }
+    emptySpaces = emptySpaces - cars;
+    return true;
+}
+
+int main() {
+    int emptySpaces, cars;
+    cout << "Введите свободные места и число машин: ";
+    cin >> emptySpaces >> cars;
+
+    if (enterCar(emptySpaces, cars)) {
+        cout << "Машины заехали. Свободно: " << emptySpaces << endl;
+    } else {
+        cout << "Заезд невозможен. Свободно: " << emptySpaces << endl;
+    }
+    return 0;
+}
